@@ -1,6 +1,33 @@
-# 4.5.2 亚型发现结果与结构评价
+# 当前79例、五种最终亚型结果图
 
 本目录整理当前正式 `output_kirc` 五亚型结果，未混用旧版核心群或消融实验。A–E依次对应SUBTYPE01–SUBTYPE05，人数为10、15、11、16、27，合计79/103（76.70%），未归属24例。
+
+## 完整结果图组
+
+在原4.5.2结构图基础上，按当前五型数据重建生物学、影像及临床结果图。新增图用于各自对应章节，**不把所有图塞入4.5.2**。旧版86例、四状态的图片没有复制到本目录。
+
+| 内容 | 当前PDF |
+| --- | --- |
+| 跨审查患者复现热图 | `fig1_patient_recurrence_heatmap.pdf` |
+| 四模态PCoA（包含24例灰色未归属患者） | `fig2_four_modality_pcoa.pdf` |
+| Agent真实合并案例 | `fig3_agent_merge_case.pdf` |
+| 融合距离PCoA（79例） | `figure_fused_pcoa.pdf` |
+| 复现支持次数和支持初始K数 | `figure_recurrence_support.pdf` |
+| RNA通路患者热图、分组箱线图、GSEA气泡图 | `figure_rna_pathway_heatmap.pdf`、`figure_rna_pathway_boxplots.pdf`、`figure_rna_pathway_dotplot.pdf` |
+| RNA标记基因热图 | `figure_rna_gene_heatmap.pdf` |
+| WXS驱动基因二元突变图 | `figure_wxs_oncoplot.pdf` |
+| CT特征箱线图和效应量 | `figure_ct_radiomics.pdf`、`figure_ct_effect_sizes.pdf` |
+| WSI辅助分类概率均值热图 | `figure_wsi_probability_heatmap.pdf` |
+| CT三平面代表病例、WSI代表patch、配对图 | `figure_ct_representative_cases.pdf`、`figure_wsi_representative_patches.pdf`、`figure_radio_pathological_exemplars.pdf` |
+| 临床组成 | `figure_clinical_composition.pdf` |
+| ClearCode34和TCGA m1–m4参考分类映射 | `figure_known_taxonomy_mapping.pdf` |
+| OS曲线及风险集 | `figure_overall_survival.pdf` |
+
+新增16张图均同时提供同名PDF及300 dpi PNG。此前3张结构/案例图保留PDF及`_preview.png`。新增图复现脚本为`build_final_subtype_figures.py`，使用同一项目agent Python环境，另需已安装的lifelines、nibabel、h5py、torch及Pillow。源表、展示矩阵和图像选择记录位于`characterization_source_data`；源文件指纹及每图说明见`characterization_manifest.json`。主要患者级源表均筛为当前79例，代表患者表仅5例，每型1例。
+
+当前CT表为正式预处理所得的标准化特征，图中不标为原始物理单位。当前OS为79例、14事件，全局log-rank P=0.3905；不据图推断已建立预后分层。WSI分类概率是已选肿瘤patch上的平均模型输出，不是组织面积占比，现有全局检验未见BH q<0.05的WSI概率特征。已知分类映射的缺失值显式显示，不从分母排除。更多图注见`characterization_captions.md`。
+
+旧版K=4稳定性曲线、旧版四状态Cox模型和旧版“状态鉴别patch”没有直接移植。当前复现支持图提供对应的已有支持证据；WSI示例仅选已有代表患者内最接近其自身tile均值的图像。图像不构成亚型典型形态或鉴别能力验证。
 
 ## 使用
 
@@ -33,4 +60,4 @@
 
 图1回答最终患者复现关系是否呈现组内一致性，图2回答各模态中患者实际如何分布，图3回答Agent如何用真实证据作出局部结构修正。均采用白底、统一的五型颜色、PDF矢量文字；PCoA叠加不同点形。颜色条和直接分组标签共同标识热图。原始数据来源与SHA-256见`source_manifest.json`。
 
-已检查患者唯一性、矩阵范围与患者顺序、配对覆盖、相似度公式、79例互斥归属、R²/Pseudo-F关系、合并成员并集及后续接受记录。PDF图进行实际渲染检查；核查记录见`qa_notes.md`。本目录不包含生物学富集图、突变瀑布图、临床分布或生存图，这些留待后续小节。
+已检查患者唯一性、矩阵范围与患者顺序、配对覆盖、相似度公式、79例互斥归属、R²/Pseudo-F关系、合并成员并集及后续接受记录。PDF图进行实际渲染检查；核查记录见`qa_notes.md`及`characterization_qa.md`。本目录现已扩展包含后续小节的生物学、影像和生存图；4.5.2正文仍只引用结构图及相应表格。
