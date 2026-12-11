@@ -1,0 +1,209 @@
+{
+  "analysis_id": "P001",
+  "modality": "pathology",
+  "model": "lingshu-medical-mllm/Lingshu-7B",
+  "revision": "b98aecd41dfd9d7545a6b8e2f4743ae8471bd7a9",
+  "prompt": "For a research morphology assessment, review the supplied images independently. H&E kidney tissue, four spatially separated regions, each with a 512-micrometer context view and a 128-micrometer detail view. Describe only what these sampled regions support; do not infer a whole-slide prevalence. Do not predict molecular subtype, mutations, stage, outcome, or a formal nuclear grade. Do not assume a feature must be present. If the field, resolution, phase, or anatomy is inadequate, use not_assessable. Return exactly one JSON object with keys features and summary. features must be an object with exactly these keys: nested_architecture, acinar_or_tubular_architecture, papillary_architecture, solid_sheet_architecture, clear_cytoplasm, eosinophilic_cytoplasm, nuclear_pleomorphism, conspicuous_nucleoli, necrosis, hemorrhage, fibrous_stroma, vascular_network, lymphocytic_infiltration. Each feature must have keys status, evidence, observation. status must be present, absent, indeterminate, or not_assessable. evidence must be a list of the supplied image labels supporting that finding; use [] if not_assessable. observation must be at most 12 words describing visible evidence, not general medical knowledge. summary must be at most 50 words. No Markdown or additional text.",
+  "prompt_sha256": "033a4d8b2735ba1e5c9e3942715bdd912aff12e0476d73a1b66998e33565e904",
+  "input_images": [
+    {
+      "image": "inputs/P001/ROI01_context.png",
+      "label": "ROI01_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P001/ROI01_detail.png",
+      "label": "ROI01_detail",
+      "field_width_um": 128.0
+    },
+    {
+      "image": "inputs/P001/ROI02_context.png",
+      "label": "ROI02_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P001/ROI02_detail.png",
+      "label": "ROI02_detail",
+      "field_width_um": 128.0
+    },
+    {
+      "image": "inputs/P001/ROI03_context.png",
+      "label": "ROI03_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P001/ROI03_detail.png",
+      "label": "ROI03_detail",
+      "field_width_um": 128.0
+    },
+    {
+      "image": "inputs/P001/ROI04_context.png",
+      "label": "ROI04_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P001/ROI04_detail.png",
+      "label": "ROI04_detail",
+      "field_width_um": 128.0
+    }
+  ],
+  "raw_response": "{\n\"features\": {\n\"nested_architecture\": {\n\"status\": \"absent\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"No organized structure resembling nests.\"\n},\n\"acinar_or_tubular_architecture\": {\n\"status\": \"absent\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"No glandular or tubular structures observed.\"\n},\n\"papillary_architecture\": {\n\"status\": \"absent\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"No finger-like projections seen.\"\n},\n\"solid_sheet_architecture\": {\n\"status\": \"absent\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"No continuous sheets of cells observed.\"\n},\n\"clear_cytoplasm\": {\n\"status\": \"present\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"Some cells exhibit clear cytoplasmic spaces.\"\n},\n\"eosinophilic_cytoplasm\": {\n\"status\": \"absent\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"No pink-staining cytoplasm observed.\"\n},\n\"nuclear_pleomorphism\": {\n\"status\": \"present\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"Variation in nuclear size and shape noted.\"\n},\n\"conspicuous_nucleoli\": {\n\"status\": \"present\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"Prominent nucleoli within some nuclei evident.\"\n},\n\"necrosis\": {\n\"status\": \"not_assessable\",\n\"evidence\": [],\n\"observation\": \"Necrotic areas not visible in provided images.\"\n},\n\"hemorrhage\": {\n\"status\": \"not_assessable\",\n\"evidence\": [],\n\"observation\": \"Hemorrhagic regions not discernible from images.\"\n},\n\"fibrous_stroma\": {\n\"status\": \"absent\",\n\"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n\"observation\": \"No dense connective tissue observed.\"\n},\n\"vascular_network\": {\n\"status\": \"not_assessable\",\n\"evidence\": [],\n\"observation\": \"Vascular structures not clearly identifiable.\"\n},\n\"lymphocytic_infiltration\": {\n\"status\": \"not_assessable\",\n\"evidence\": [],\n\"observation\": \"Lymphocytes not visible in images.\"\n}\n},\n\"summary\": \"The sampled regions show features such as clear cytoplasm and nuclear pleomorphism but lack organized architectural patterns like acinar, papillary, or solid sheet structures. Necrosis and hemorrhage are not assessable due to the absence of relevant visual cues. Fibrous stroma and vascular networks are also not discernible. Lymphocytic infiltration cannot be confirmed or ruled out based on the provided images.\"\n}",
+  "image_condition": "actual_patient_images",
+  "elapsed_seconds": 26.808157606981695,
+  "generated_tokens": 955,
+  "peak_cuda_memory_bytes": 17066009088,
+  "status": "unreviewed_model_output",
+  "parsed_response": {
+    "features": {
+      "nested_architecture": {
+        "status": "absent",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "No organized structure resembling nests."
+      },
+      "acinar_or_tubular_architecture": {
+        "status": "absent",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "No glandular or tubular structures observed."
+      },
+      "papillary_architecture": {
+        "status": "absent",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "No finger-like projections seen."
+      },
+      "solid_sheet_architecture": {
+        "status": "absent",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "No continuous sheets of cells observed."
+      },
+      "clear_cytoplasm": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Some cells exhibit clear cytoplasmic spaces."
+      },
+      "eosinophilic_cytoplasm": {
+        "status": "absent",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "No pink-staining cytoplasm observed."
+      },
+      "nuclear_pleomorphism": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Variation in nuclear size and shape noted."
+      },
+      "conspicuous_nucleoli": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Prominent nucleoli within some nuclei evident."
+      },
+      "necrosis": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Necrotic areas not visible in provided images."
+      },
+      "hemorrhage": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Hemorrhagic regions not discernible from images."
+      },
+      "fibrous_stroma": {
+        "status": "absent",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "No dense connective tissue observed."
+      },
+      "vascular_network": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Vascular structures not clearly identifiable."
+      },
+      "lymphocytic_infiltration": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Lymphocytes not visible in images."
+      }
+    },
+    "summary": "The sampled regions show features such as clear cytoplasm and nuclear pleomorphism but lack organized architectural patterns like acinar, papillary, or solid sheet structures. Necrosis and hemorrhage are not assessable due to the absence of relevant visual cues. Fibrous stroma and vascular networks are also not discernible. Lymphocytic infiltration cannot be confirmed or ruled out based on the provided images."
+  },
+  "schema_valid": true,
+  "validation_revision": "required observation field checked"
+}

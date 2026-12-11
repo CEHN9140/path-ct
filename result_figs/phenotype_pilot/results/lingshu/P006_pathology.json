@@ -1,0 +1,176 @@
+{
+  "analysis_id": "P006",
+  "modality": "pathology",
+  "model": "lingshu-medical-mllm/Lingshu-7B",
+  "revision": "b98aecd41dfd9d7545a6b8e2f4743ae8471bd7a9",
+  "prompt": "For a research morphology assessment, review the supplied images independently. H&E kidney tissue, four spatially separated regions, each with a 512-micrometer context view and a 128-micrometer detail view. Describe only what these sampled regions support; do not infer a whole-slide prevalence. Do not predict molecular subtype, mutations, stage, outcome, or a formal nuclear grade. Do not assume a feature must be present. If the field, resolution, phase, or anatomy is inadequate, use not_assessable. Return exactly one JSON object with keys features and summary. features must be an object with exactly these keys: nested_architecture, acinar_or_tubular_architecture, papillary_architecture, solid_sheet_architecture, clear_cytoplasm, eosinophilic_cytoplasm, nuclear_pleomorphism, conspicuous_nucleoli, necrosis, hemorrhage, fibrous_stroma, vascular_network, lymphocytic_infiltration. Each feature must have keys status, evidence, observation. status must be present, absent, indeterminate, or not_assessable. evidence must be a list of the supplied image labels supporting that finding; use [] if not_assessable. observation must be at most 12 words describing visible evidence, not general medical knowledge. summary must be at most 50 words. No Markdown or additional text.",
+  "prompt_sha256": "033a4d8b2735ba1e5c9e3942715bdd912aff12e0476d73a1b66998e33565e904",
+  "input_images": [
+    {
+      "image": "inputs/P006/ROI01_context.png",
+      "label": "ROI01_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P006/ROI01_detail.png",
+      "label": "ROI01_detail",
+      "field_width_um": 128.0
+    },
+    {
+      "image": "inputs/P006/ROI02_context.png",
+      "label": "ROI02_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P006/ROI02_detail.png",
+      "label": "ROI02_detail",
+      "field_width_um": 128.0
+    },
+    {
+      "image": "inputs/P006/ROI03_context.png",
+      "label": "ROI03_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P006/ROI03_detail.png",
+      "label": "ROI03_detail",
+      "field_width_um": 128.0
+    },
+    {
+      "image": "inputs/P006/ROI04_context.png",
+      "label": "ROI04_context",
+      "field_width_um": 512.0
+    },
+    {
+      "image": "inputs/P006/ROI04_detail.png",
+      "label": "ROI04_detail",
+      "field_width_um": 128.0
+    }
+  ],
+  "raw_response": "{\n  \"features\": {\n    \"nested_architecture\": {\n      \"status\": \"absent\",\n      \"evidence\": [],\n      \"observation\": \"No nested architecture observed.\"\n    },\n    \"acinar_or_tubular_architecture\": {\n      \"status\": \"present\",\n      \"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n      \"observation\": \"Tubular structures are evident in multiple fields.\"\n    },\n    \"papillary_architecture\": {\n      \"status\": \"not_assessable\",\n      \"evidence\": [],\n      \"observation\": \"Papillary architecture not discernible from provided views.\"\n    },\n    \"solid_sheet_architecture\": {\n      \"status\": \"absent\",\n      \"evidence\": [],\n      \"observation\": \"No solid sheet architecture observed.\"\n    },\n    \"clear_cytoplasm\": {\n      \"status\": \"present\",\n      \"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n      \"observation\": \"Clear cytoplasm is visible in several tubular structures.\"\n    },\n    \"eosinophilic_cytoplasm\": {\n      \"status\": \"absent\",\n      \"evidence\": [],\n      \"observation\": \"No eosinophilic cytoplasm observed.\"\n    },\n    \"nuclear_pleomorphism\": {\n      \"status\": \"present\",\n      \"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n      \"observation\": \"Nuclear pleomorphism is evident across multiple fields.\"\n    },\n    \"conspicuous_nucleoli\": {\n      \"status\": \"present\",\n      \"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n      \"observation\": \"Conspicuous nucleoli are visible in several nuclei.\"\n    },\n    \"necrosis\": {\n      \"status\": \"not_assessable\",\n      \"evidence\": [],\n      \"observation\": \"Necrosis not discernible from provided views.\"\n    },\n    \"hemorrhage\": {\n      \"status\": \"not_assessable\",\n      \"evidence\": [],\n      \"observation\": \"Hemorrhage not discernible from provided views.\"\n    },\n    \"fibrous_stroma\": {\n      \"status\": \"present\",\n      \"evidence\": [\"ROI02_context\", \"ROI02_detail\"],\n      \"observation\": \"Fibrous stroma is visible in some areas.\"\n    },\n    \"vascular_network\": {\n      \"status\": \"present\",\n      \"evidence\": [\"ROI01_context\", \"ROI01_detail\", \"ROI02_context\", \"ROI02_detail\", \"ROI03_context\", \"ROI03_detail\", \"ROI04_context\", \"ROI04_detail\"],\n      \"observation\": \"Vascular network is evident in multiple fields.\"\n    },\n    \"lymphocytic_infiltration\": {\n      \"status\": \"not_assessable\",\n      \"evidence\": [],\n      \"observation\": \"Lymphocytic infiltration not discernible from provided views.\"\n    }\n  },\n  \"summary\": \"The provided images show evidence of acinar or tubular architecture, clear cytoplasm, nuclear pleomorphism, and conspicuous nucleoli. Fibrous stroma and vascular networks are also noted. However, papillary architecture, necrosis, hemorrhage, and lymphocytic infiltration cannot be assessed from these images.\"\n}",
+  "image_condition": "actual_patient_images",
+  "elapsed_seconds": 22.569150549999904,
+  "generated_tokens": 846,
+  "peak_cuda_memory_bytes": 17067490816,
+  "status": "unreviewed_model_output",
+  "parsed_response": {
+    "features": {
+      "nested_architecture": {
+        "status": "absent",
+        "evidence": [],
+        "observation": "No nested architecture observed."
+      },
+      "acinar_or_tubular_architecture": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Tubular structures are evident in multiple fields."
+      },
+      "papillary_architecture": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Papillary architecture not discernible from provided views."
+      },
+      "solid_sheet_architecture": {
+        "status": "absent",
+        "evidence": [],
+        "observation": "No solid sheet architecture observed."
+      },
+      "clear_cytoplasm": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Clear cytoplasm is visible in several tubular structures."
+      },
+      "eosinophilic_cytoplasm": {
+        "status": "absent",
+        "evidence": [],
+        "observation": "No eosinophilic cytoplasm observed."
+      },
+      "nuclear_pleomorphism": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Nuclear pleomorphism is evident across multiple fields."
+      },
+      "conspicuous_nucleoli": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Conspicuous nucleoli are visible in several nuclei."
+      },
+      "necrosis": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Necrosis not discernible from provided views."
+      },
+      "hemorrhage": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Hemorrhage not discernible from provided views."
+      },
+      "fibrous_stroma": {
+        "status": "present",
+        "evidence": [
+          "ROI02_context",
+          "ROI02_detail"
+        ],
+        "observation": "Fibrous stroma is visible in some areas."
+      },
+      "vascular_network": {
+        "status": "present",
+        "evidence": [
+          "ROI01_context",
+          "ROI01_detail",
+          "ROI02_context",
+          "ROI02_detail",
+          "ROI03_context",
+          "ROI03_detail",
+          "ROI04_context",
+          "ROI04_detail"
+        ],
+        "observation": "Vascular network is evident in multiple fields."
+      },
+      "lymphocytic_infiltration": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Lymphocytic infiltration not discernible from provided views."
+      }
+    },
+    "summary": "The provided images show evidence of acinar or tubular architecture, clear cytoplasm, nuclear pleomorphism, and conspicuous nucleoli. Fibrous stroma and vascular networks are also noted. However, papillary architecture, necrosis, hemorrhage, and lymphocytic infiltration cannot be assessed from these images."
+  },
+  "schema_valid": true,
+  "validation_revision": "required observation field checked"
+}

@@ -1,0 +1,136 @@
+{
+  "analysis_id": "P003",
+  "modality": "ct",
+  "model": "lingshu-medical-mllm/Lingshu-7B",
+  "revision": "b98aecd41dfd9d7545a6b8e2f4743ae8471bd7a9",
+  "prompt": "For a research morphology assessment, review the supplied images independently. Ordered axial CT slices spanning an automatically localized renal lesion. The single display window is -150 to 250 HU. A single acquisition cannot establish dynamic enhancement or prove that low attenuation is necrosis. Do not estimate physical size from screen pixels or presume surgical status. Do not predict molecular subtype, mutations, stage, outcome, or a formal nuclear grade. Do not assume a feature must be present. If the field, resolution, phase, or anatomy is inadequate, use not_assessable. Return exactly one JSON object with keys features and summary. features must be an object with exactly these keys: well_defined_margin, lobulated_contour, solid_component, cystic_or_low_attenuation_component, internal_heterogeneity, calcification, perinephric_extension_suspicion. Each feature must have keys status, evidence, observation. status must be present, absent, indeterminate, or not_assessable. evidence must be a list of the supplied image labels supporting that finding; use [] if not_assessable. observation must be at most 12 words describing visible evidence, not general medical knowledge. summary must be at most 50 words. No Markdown or additional text.",
+  "prompt_sha256": "147883af6db4789fde9c2b623b6cbfc24f8713942e5f1e958dc906f6049f6246",
+  "input_images": [
+    {
+      "image": "inputs/P003/CT_ROI01.png",
+      "label": "CT01",
+      "axial_index": 91
+    },
+    {
+      "image": "inputs/P003/CT_ROI02.png",
+      "label": "CT02",
+      "axial_index": 108
+    },
+    {
+      "image": "inputs/P003/CT_ROI03.png",
+      "label": "CT03",
+      "axial_index": 126
+    },
+    {
+      "image": "inputs/P003/CT_ROI04.png",
+      "label": "CT04",
+      "axial_index": 143
+    },
+    {
+      "image": "inputs/P003/CT_ROI05.png",
+      "label": "CT05",
+      "axial_index": 161
+    },
+    {
+      "image": "inputs/P003/CT_ROI06.png",
+      "label": "CT06",
+      "axial_index": 178
+    },
+    {
+      "image": "inputs/P003/CT_ROI07.png",
+      "label": "CT07",
+      "axial_index": 196
+    },
+    {
+      "image": "inputs/P003/CT_ROI08.png",
+      "label": "CT08",
+      "axial_index": 213
+    }
+  ],
+  "raw_response": "{\n\"features\": {\n\"well_defined_margin\": {\n\"status\": \"absent\",\n\"evidence\": [\"CT01\", \"CT02\", \"CT03\", \"CT04\", \"CT05\", \"CT06\", \"CT07\", \"CT08\"],\n\"observation\": \"Irregular, poorly defined margins throughout slices.\"\n},\n\"lobulated_contour\": {\n\"status\": \"absent\",\n\"evidence\": [\"CT01\", \"CT02\", \"CT03\", \"CT04\", \"CT05\", \"CT06\", \"CT07\", \"CT08\"],\n\"observation\": \"Smooth, rounded contours are not observed in any slices.\"\n},\n\"solid_component\": {\n\"status\": \"indeterminate\",\n\"evidence\": [\"CT01\", \"CT02\", \"CT03\", \"CT04\", \"CT05\", \"CT06\", \"CT07\", \"CT08\"],\n\"observation\": \"Solid components are not clearly discernible across all slices.\"\n},\n\"cystic_or_low_attenuation_component\": {\n\"status\": \"not_assessable\",\n\"evidence\": [],\n\"observation\": \"Low attenuation areas are not clearly visible due to imaging limitations.\"\n},\n\"internal_heterogeneity\": {\n\"status\": \"absent\",\n\"evidence\": [\"CT01\", \"CT02\", \"CT03\", \"CT04\", \"CT05\", \"CT06\", \"CT07\", \"CT08\"],\n\"observation\": \"No significant internal variations in density are noted.\"\n},\n\"calcification\": {\n\"status\": \"not_assessable\",\n\"evidence\": [],\n\"observation\": \"Calcifications are not identifiable within the provided range.\"\n},\n\"perinephric_extension_suspicion\": {\n\"status\": \"not_assessable\",\n\"evidence\": [],\n\"observation\": \"Perinephric extension cannot be assessed due to imaging limitations.\"\n}\n},\n\"summary\": \"The lesion exhibits irregular, poorly defined margins and lacks clear solid or cystic components. Internal heterogeneity and calcifications are not evident. Perinephric extension is not assessable. Overall, the lesion's characteristics suggest a complex nature but specific details remain indeterminate or not assessable based on the current imaging data.\"\n}",
+  "image_condition": "actual_patient_images",
+  "input_manifest": "ct_roi_inputs_manifest.json",
+  "input_view_set": "target_roi",
+  "elapsed_seconds": 12.383413258008659,
+  "generated_tokens": 484,
+  "peak_cuda_memory_bytes": 16854020608,
+  "status": "unreviewed_model_output",
+  "parsed_response": {
+    "features": {
+      "well_defined_margin": {
+        "status": "absent",
+        "evidence": [
+          "CT01",
+          "CT02",
+          "CT03",
+          "CT04",
+          "CT05",
+          "CT06",
+          "CT07",
+          "CT08"
+        ],
+        "observation": "Irregular, poorly defined margins throughout slices."
+      },
+      "lobulated_contour": {
+        "status": "absent",
+        "evidence": [
+          "CT01",
+          "CT02",
+          "CT03",
+          "CT04",
+          "CT05",
+          "CT06",
+          "CT07",
+          "CT08"
+        ],
+        "observation": "Smooth, rounded contours are not observed in any slices."
+      },
+      "solid_component": {
+        "status": "indeterminate",
+        "evidence": [
+          "CT01",
+          "CT02",
+          "CT03",
+          "CT04",
+          "CT05",
+          "CT06",
+          "CT07",
+          "CT08"
+        ],
+        "observation": "Solid components are not clearly discernible across all slices."
+      },
+      "cystic_or_low_attenuation_component": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Low attenuation areas are not clearly visible due to imaging limitations."
+      },
+      "internal_heterogeneity": {
+        "status": "absent",
+        "evidence": [
+          "CT01",
+          "CT02",
+          "CT03",
+          "CT04",
+          "CT05",
+          "CT06",
+          "CT07",
+          "CT08"
+        ],
+        "observation": "No significant internal variations in density are noted."
+      },
+      "calcification": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Calcifications are not identifiable within the provided range."
+      },
+      "perinephric_extension_suspicion": {
+        "status": "not_assessable",
+        "evidence": [],
+        "observation": "Perinephric extension cannot be assessed due to imaging limitations."
+      }
+    },
+    "summary": "The lesion exhibits irregular, poorly defined margins and lacks clear solid or cystic components. Internal heterogeneity and calcifications are not evident. Perinephric extension is not assessable. Overall, the lesion's characteristics suggest a complex nature but specific details remain indeterminate or not assessable based on the current imaging data."
+  },
+  "schema_valid": true,
+  "validation_revision": "required observation field checked"
+}
