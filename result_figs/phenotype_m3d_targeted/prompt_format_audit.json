@@ -1,0 +1,166 @@
+{
+  "reason": "Original follows official demo, official benchmark VQA inserts one ASCII space. One fixed-format sensitivity only, no question/answer changes.",
+  "formats": {
+    "original": "'<im_patch>'*256 + question",
+    "sensitivity": "'<im_patch>'*256 + ' ' + question"
+  },
+  "eos_32000": "<|endoftext|>",
+  "generation_config": {
+    "_from_model_config": true,
+    "bos_token_id": 1,
+    "eos_token_id": [
+      32000,
+      32001,
+      32007
+    ],
+    "pad_token_id": 32000,
+    "transformers_version": "4.42.0.dev0"
+  },
+  "patch_token_id": 32011,
+  "all_inputs_have_256_image_tokens": true,
+  "original_empty_count": 10,
+  "vqa_space_empty_count": 7,
+  "both_runs_loading_info_clear": true,
+  "source_evidence": {
+    "demo": {
+      "file": "phenotype_m3d/vendor/M3D-63e72005a2304eda74579870239bfc7b04b0edae/LaMed/src/demo/demo.py",
+      "sha256": "91b959c75aaf6f4aa618264e63a1ab0aeddce5ee5c99683e517bda9f021ff610",
+      "relevant_lines": [
+        {
+          "line": 56,
+          "text": "    image_tokens = \"<im_patch>\" * args.proj_out_num"
+        },
+        {
+          "line": 57,
+          "text": "    input_txt = image_tokens + question"
+        },
+        {
+          "line": 63,
+          "text": "    # generation = model.generate(image_pt, input_id, max_new_tokens=256, do_sample=True, top_p=0.9, temperature=1.0)"
+        },
+        {
+          "line": 64,
+          "text": "    generation, seg_logit = model.generate(image_pt, input_id, seg_enable=True, max_new_tokens=256, do_sample=True, top_p=0.9, temperature=1.0)"
+        }
+      ]
+    },
+    "vqa_dataset": {
+      "file": "phenotype_m3d/vendor/M3D-63e72005a2304eda74579870239bfc7b04b0edae/Bench/dataset/multi_dataset.py",
+      "sha256": "bb854aee5e6cd70a9e347fd87b7d0f2ab768c221def568c6a25412465e0d6eb1",
+      "relevant_lines": [
+        {
+          "line": 138,
+          "text": "        self.image_tokens = \"<im_patch>\" * args.proj_out_num"
+        },
+        {
+          "line": 196,
+          "text": "                question = self.image_tokens + prompt_question"
+        },
+        {
+          "line": 248,
+          "text": "        self.image_tokens = \"<im_patch>\" * args.proj_out_num"
+        },
+        {
+          "line": 311,
+          "text": "                question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 365,
+          "text": "        self.image_tokens = \"<im_patch>\" * args.proj_out_num"
+        },
+        {
+          "line": 460,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 466,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 473,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 478,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 536,
+          "text": "        self.image_tokens = \"<im_patch>\" * args.proj_out_num"
+        },
+        {
+          "line": 636,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 642,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 648,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 653,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 710,
+          "text": "        self.image_tokens = \"<im_patch>\" * args.proj_out_num"
+        },
+        {
+          "line": 802,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 807,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 813,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 818,
+          "text": "                        question = self.image_tokens + ' ' + question"
+        },
+        {
+          "line": 872,
+          "text": "        self.image_tokens = \"<im_patch>\" * args.proj_out_num"
+        },
+        {
+          "line": 934,
+          "text": "                question = self.image_tokens + ' ' + question"
+        }
+      ]
+    },
+    "vqa_eval": {
+      "file": "phenotype_m3d/vendor/M3D-63e72005a2304eda74579870239bfc7b04b0edae/Bench/eval/eval_vqa.py",
+      "sha256": "748069adaed9f3eb6770de2a272f1e1d41aa7037f3217f4a9606882342b2891c",
+      "relevant_lines": [
+        {
+          "line": 109,
+          "text": "                    generation = model.generate(image, input_id, max_new_tokens=args.max_new_tokens,"
+        },
+        {
+          "line": 134,
+          "text": "                    generation = model.generate(image, input_id, max_new_tokens=args.max_new_tokens,"
+        }
+      ]
+    },
+    "official_preprocess": {
+      "file": "phenotype_m3d/vendor/M3D-63e72005a2304eda74579870239bfc7b04b0edae/Data/process/m3d_cap_data_prepare.py",
+      "sha256": "d7fbbf96cbf65c8f2b173f156f45c461fcd55fce6b7dc329bcc7f8e9b5eb995e",
+      "relevant_lines": []
+    }
+  },
+  "preparation_packages": {
+    "nibabel": "5.4.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "monai": "1.3.0",
+    "matplotlib": "3.10.8",
+    "pydicom": "3.0.1",
+    "pandas": "2.2.3"
+  }
+}
