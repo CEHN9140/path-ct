@@ -1,0 +1,50 @@
+{
+  "modeling_sha256": "ad573c86ff208022ef246a632e60df4a03ed285f24efda1b55a0ec97d2cce7b7",
+  "sensitive_calls": [
+    {
+      "line": 1360,
+      "call": "sam.eval()"
+    },
+    {
+      "line": 1332,
+      "call": "image_encoder.load_state_dict(encoder_dict)"
+    },
+    {
+      "line": 1329,
+      "call": "open(checkpoint, 'rb')"
+    },
+    {
+      "line": 1785,
+      "call": "torch.load(model_args.pretrain_vision_model, map_location='cpu')"
+    },
+    {
+      "line": 1786,
+      "call": "self.vision_tower.vision_tower.load_state_dict(vision_model_weights, strict=True)"
+    },
+    {
+      "line": 1795,
+      "call": "torch.load(model_args.pretrain_mm_mlp_adapter, map_location='cpu')"
+    },
+    {
+      "line": 1798,
+      "call": "self.mm_projector.load_state_dict(get_w(mm_projector_weights, 'mm_projector'), strict=True)"
+    },
+    {
+      "line": 1815,
+      "call": "torch.load(model_args.pretrain_seg_module, map_location='cpu')"
+    },
+    {
+      "line": 1816,
+      "call": "self.seg_module.load_state_dict(seg_module_weights, strict=True)"
+    },
+    {
+      "line": 1880,
+      "call": "torch.load(model_args.pretrain_mm_mlp_adapter, map_location='cpu')"
+    },
+    {
+      "line": 1330,
+      "call": "torch.load(f, map_location='cpu')"
+    }
+  ],
+  "review": "Imports are torch/transformers/monai/einops/numpy and Python stdlib; file opens/load calls belong to optional training checkpoint paths; inference builds segmentation with checkpoint=None. No network, shell, eval or exec call was found in model code. Model.eval is PyTorch evaluation mode. Official code kept unchanged."
+}
