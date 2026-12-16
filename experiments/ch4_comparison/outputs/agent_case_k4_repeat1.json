@@ -1,0 +1,570 @@
+{
+  "source": "output_kirc/subtype_review/runs/K4/repeat1/runtime_trace.jsonl",
+  "round": 8,
+  "decision": [
+    {
+      "trace_version": 2,
+      "node": "router",
+      "event": "router_plan",
+      "round": 8,
+      "partition": [
+        {
+          "set_id": "K4_C0001",
+          "member_n": 39
+        },
+        {
+          "set_id": "K4_C0002",
+          "member_n": 31
+        },
+        {
+          "set_id": "K4_C0003",
+          "member_n": 20
+        },
+        {
+          "set_id": "K4_C0004",
+          "member_n": 13
+        }
+      ],
+      "plan_source": "llm_router",
+      "plan": {
+        "actions": [
+          {
+            "action": "merge",
+            "target_ids": [
+              "K4_C0001",
+              "K4_C0004"
+            ],
+            "n_children": null,
+            "evidence_report_refs": [
+              "ER:d2497140466c:cross_modal_consistency:affinity_geometry_concordance:pair:aad94ea7bd",
+              "ER:d2497140466c:cross_modal_consistency:affinity_geometry_concordance:set:6e0bda1ea1",
+              "ER:d2497140466c:cross_modal_consistency:affinity_geometry_concordance:set:e5313ac502",
+              "ER:d2497140466c:cross_modal_consistency:structural_diagnostics:pair:aad94ea7bd"
+            ],
+            "reason": "The K4_C0001-K4_C0004 boundary is the weakest and most internally conflicting of the decision-relevant neighbors. Structural diagnostics for this pair show the highest normalized-cut cost (0.550, i.e. greatest cross-boundary connectivity) and a union eigengap profile dominated by the single-cluster resolution (candidate_k=1, leading gap 0.492), which is merge-compatible and must not be read as preserving two units (ER:d2497140466c:cross_modal_consistency:structural_diagnostics:pair:aad94ea7bd). Native patient geometry for this boundary disagrees materially: CT shows negative separation (silhouette -0.027, negative fraction 0.596) while RNA/WSI/WXS show only weak positive separation (ER:d2497140466c:cross_modal_consistency:affinity_geometry_concordance:pair:aad94ea7bd). Membership representation is likewise weak/conflicting for both sets: K4_C0001 is directionally mixed with CT negative (silhouette -0.094, negative fraction 1.0) and only small positive RNA/WSI/WXS values, with K4_C0004 as the nearest competing set (ER:d2497140466c:cross_modal_consistency:affinity_geometry_concordance:set:e5313ac502); K4_C0004 is conflicting with WXS strongly positive but RNA and WSI negative and CT only weakly positive (ER:d2497140466c:cross_modal_consistency:affinity_geometry_concordance:set:6e0bda1ea1). The current boundary is therefore weak/conflicting and the union is more consistent with a single unit, supporting a provisional merge of K4_C0001 and K4_C0004."
+          }
+        ],
+        "evidence_requests": []
+      }
+    }
+  ],
+  "evidence_requests": [
+    {
+      "trace_version": 2,
+      "node": "router",
+      "event": "router_plan",
+      "round": 2,
+      "partition": [
+        {
+          "set_id": "K4_C0001",
+          "member_n": 39
+        },
+        {
+          "set_id": "K4_C0002",
+          "member_n": 31
+        },
+        {
+          "set_id": "K4_C0003",
+          "member_n": 20
+        },
+        {
+          "set_id": "K4_C0004",
+          "member_n": 13
+        }
+      ],
+      "plan_source": "llm_router",
+      "plan": {
+        "actions": [],
+        "evidence_requests": [
+          {
+            "dimension": "biological_support",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0001"
+            ],
+            "focus": "transcriptomic_phenotype",
+            "question": "Does K4_C0001 show a coherent, interpretable biological identity (mutation or transcriptomic phenotype) that distinguishes it as a discovery-stage unit?"
+          },
+          {
+            "dimension": "biological_support",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0002"
+            ],
+            "focus": "transcriptomic_phenotype",
+            "question": "Does K4_C0002 show a coherent, interpretable biological identity (mutation or transcriptomic phenotype) that distinguishes it as a discovery-stage unit?"
+          },
+          {
+            "dimension": "biological_support",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0003"
+            ],
+            "focus": "transcriptomic_phenotype",
+            "question": "Does K4_C0003 show a coherent, interpretable biological identity (mutation or transcriptomic phenotype) that distinguishes it as a discovery-stage unit?"
+          },
+          {
+            "dimension": "biological_support",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0004"
+            ],
+            "focus": "transcriptomic_phenotype",
+            "question": "Does K4_C0004 show a coherent, interpretable biological identity (mutation or transcriptomic phenotype) that distinguishes it as a discovery-stage unit?"
+          },
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0002",
+              "K4_C0003"
+            ],
+            "focus": "boundary_representation",
+            "question": "Does the closest boundary K4_C0002–K4_C0003 have positive membership representation supporting preservation of the boundary rather than merge-compatible overlap?"
+          },
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0001",
+              "K4_C0004"
+            ],
+            "focus": "boundary_representation",
+            "question": "Does the K4_C0001–K4_C0004 boundary have positive membership representation supporting preservation of the boundary rather than merge-compatible overlap?"
+          },
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0003",
+              "K4_C0004"
+            ],
+            "focus": "boundary_representation",
+            "question": "Does the K4_C0003–K4_C0004 boundary have positive membership representation supporting preservation of the boundary rather than merge-compatible overlap?"
+          },
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0001",
+              "K4_C0002"
+            ],
+            "focus": "boundary_representation",
+            "question": "Does the K4_C0001–K4_C0002 boundary have positive membership representation supporting preservation of the boundary rather than merge-compatible overlap?"
+          },
+          {
+            "dimension": "confounder_exclusion",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0001"
+            ],
+            "focus": "candidate_specific_confounder_association",
+            "question": "Could a technical or acquisition factor specifically explain K4_C0001 membership rather than a biological subtype?"
+          },
+          {
+            "dimension": "confounder_exclusion",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0002"
+            ],
+            "focus": "candidate_specific_confounder_association",
+            "question": "Could a technical or acquisition factor specifically explain K4_C0002 membership rather than a biological subtype?"
+          },
+          {
+            "dimension": "confounder_exclusion",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0003"
+            ],
+            "focus": "candidate_specific_confounder_association",
+            "question": "Could a technical or acquisition factor specifically explain K4_C0003 membership rather than a biological subtype?"
+          },
+          {
+            "dimension": "confounder_exclusion",
+            "scope": "set",
+            "target_ids": [
+              "K4_C0004"
+            ],
+            "focus": "candidate_specific_confounder_association",
+            "question": "Could a technical or acquisition factor specifically explain K4_C0004 membership rather than a biological subtype?"
+          }
+        ]
+      }
+    },
+    {
+      "trace_version": 2,
+      "node": "router",
+      "event": "router_plan",
+      "round": 3,
+      "partition": [
+        {
+          "set_id": "K4_C0001",
+          "member_n": 39
+        },
+        {
+          "set_id": "K4_C0002",
+          "member_n": 31
+        },
+        {
+          "set_id": "K4_C0003",
+          "member_n": 20
+        },
+        {
+          "set_id": "K4_C0004",
+          "member_n": 13
+        }
+      ],
+      "plan_source": "llm_router",
+      "plan": {
+        "actions": [],
+        "evidence_requests": [
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0002",
+              "K4_C0003"
+            ],
+            "focus": "boundary_structure",
+            "question": "Does the exact K4_C0002-K4_C0003 boundary show structural evidence (union eigengap, normalized-cut cost, within-vs-between affinity contrast) supporting preservation of two units rather than a merge-compatible single unit?"
+          },
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0001",
+              "K4_C0004"
+            ],
+            "focus": "boundary_structure",
+            "question": "Does the exact K4_C0001-K4_C0004 boundary show structural evidence supporting preservation of two units, given the material CT-versus-other-modality disagreement in boundary representation?"
+          },
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0003",
+              "K4_C0004"
+            ],
+            "focus": "boundary_structure",
+            "question": "Does the exact K4_C0003-K4_C0004 boundary show structural evidence supporting preservation of two units rather than a merge-compatible single unit?"
+          },
+          {
+            "dimension": "cross_modal_consistency",
+            "scope": "pair",
+            "target_ids": [
+              "K4_C0001",
+              "K4_C0002"
+            ],
+            "focus": "boundary_structure",
+            "question": "Does the exact K4_C0001-K4_C0002 boundary show structural evidence supporting preservation of two units rather than a merge-compatible single unit?"
+          }
+        ]
+      }
+    }
+  ],
+  "pair_tool_results": [
+    {
+      "trace_version": 2,
+      "node": "verifier",
+      "event": "tool_result",
+      "round": 2,
+      "wave": 1,
+      "request_ref": "RQ:d249714046:588b56537106",
+      "tool_name": "representation_concordance",
+      "scope": "pair",
+      "target_ids": [
+        "K4_C0001",
+        "K4_C0004"
+      ],
+      "result": {
+        "tool_name": "representation_concordance",
+        "status": "success",
+        "metrics": {
+          "pair": {
+            "K4_C0001|K4_C0004": {
+              "alignment_patient_n": 52,
+              "comparison": "candidate_pair",
+              "native_view_membership_alignment": {
+                "ct": {
+                  "silhouette": -0.026960948645012004,
+                  "mean_silhouette": -0.026960948645012004,
+                  "median_silhouette": -0.03940636268141181,
+                  "negative_fraction": 0.5961538461538461,
+                  "mean_within_distance": 27.713521165350933,
+                  "mean_between_distance": 26.475970394895146,
+                  "nearest_competing_set": null,
+                  "mean_distance_to_each_other_set": {}
+                },
+                "wsi": {
+                  "silhouette": 0.041354867192663444,
+                  "mean_silhouette": 0.041354867192663444,
+                  "median_silhouette": 0.049704344792138574,
+                  "negative_fraction": 0.23076923076923078,
+                  "mean_within_distance": 0.23731354487993736,
+                  "mean_between_distance": 0.2500767048468388,
+                  "nearest_competing_set": null,
+                  "mean_distance_to_each_other_set": {}
+                },
+                "rna": {
+                  "silhouette": 0.049782362534469576,
+                  "mean_silhouette": 0.049782362534469576,
+                  "median_silhouette": 0.062295711931847186,
+                  "negative_fraction": 0.28846153846153844,
+                  "mean_within_distance": 0.9433938054586247,
+                  "mean_between_distance": 1.0018898622624777,
+                  "nearest_competing_set": null,
+                  "mean_distance_to_each_other_set": {}
+                },
+                "wxs": {
+                  "silhouette": 0.3148501313098366,
+                  "mean_silhouette": 0.3148501313098366,
+                  "median_silhouette": 0.24248120300751877,
+                  "negative_fraction": 0.11538461538461539,
+                  "mean_within_distance": 0.5606837606837607,
+                  "mean_between_distance": 0.7120315581854043,
+                  "nearest_competing_set": null,
+                  "mean_distance_to_each_other_set": {}
+                }
+              }
+            }
+          }
+        },
+        "metric_refs": [
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.alignment_patient_n",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.comparison",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.ct.silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.ct.mean_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.ct.median_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.ct.negative_fraction",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.ct.mean_within_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.ct.mean_between_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.ct.nearest_competing_set",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wsi.silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wsi.mean_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wsi.median_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wsi.negative_fraction",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wsi.mean_within_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wsi.mean_between_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wsi.nearest_competing_set",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.rna.silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.rna.mean_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.rna.median_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.rna.negative_fraction",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.rna.mean_within_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.rna.mean_between_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.rna.nearest_competing_set",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wxs.silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wxs.mean_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wxs.median_silhouette",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wxs.negative_fraction",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wxs.mean_within_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wxs.mean_between_distance",
+          "tool_results.representation_concordance.metrics.pair.K4_C0001|K4_C0004.native_view_membership_alignment.wxs.nearest_competing_set"
+        ],
+        "warnings": [],
+        "missing_reason": "",
+        "errors": [],
+        "dimension": "cross_modal_consistency",
+        "aspect": "affinity_geometry_concordance",
+        "scope": "pair",
+        "target_ids": [
+          "K4_C0001",
+          "K4_C0004"
+        ],
+        "partition_signature": "[{\"member_ids\":[\"TCGA-B0-4712\",\"TCGA-B0-5081\",\"TCGA-B0-5085\",\"TCGA-B0-5115\",\"TCGA-B0-5696\",\"TCGA-B0-5703\",\"TCGA-B0-5812\",\"TCGA-B8-4148\",\"TCGA-B8-4622\",\"TCGA-BP-4164\",\"TCGA-BP-4960\",\"TCGA-BP-4965\",\"TCGA-BP-4976\",\"TCGA-BP-4982\",\"TCGA-BP-4988\",\"TCGA-BP-4989\",\"TCGA-BP-4995\",\"TCGA-BP-4999\",\"TCGA-BP-5001\",\"TCGA-BP-5004\",\"TCGA-BP-5006\",\"TCGA-BP-5007\",\"TCGA-BP-5009\",\"TCGA-BP-5180\",\"TCGA-BP-5181\",\"TCGA-BP-5183\",\"TCGA-BP-5184\",\"TCGA-BP-5186\",\"TCGA-BP-5187\",\"TCGA-BP-5189\",\"TCGA-BP-5194\",\"TCGA-BP-5195\",\"TCGA-BP-5200\",\"TCGA-CJ-4903\",\"TCGA-CJ-4904\",\"TCGA-CJ-6033\",\"TCGA-CZ-4859\",\"TCGA-CZ-5451\",\"TCGA-G6-A8L7\"],\"set_id\":\"K4_C0001\"},{\"member_ids\":[\"TCGA-B0-4821\",\"TCGA-B0-5106\",\"TCGA-B0-5117\",\"TCGA-B0-5697\",\"TCGA-B0-5698\",\"TCGA-B0-5706\",\"TCGA-B0-5712\",\"TCGA-B8-4151\",\"TCGA-B8-4153\",\"TCGA-B8-4619\",\"TCGA-B8-5158\",\"TCGA-B8-5164\",\"TCGA-B8-5546\",\"TCGA-B8-5550\",\"TCGA-B8-5553\",\"TCGA-B8-A54D\",\"TCGA-B8-A54E\",\"TCGA-B8-A54F\",\"TCGA-B8-A54G\",\"TCGA-BP-4770\",\"TCGA-BP-4782\",\"TCGA-BP-4972\",\"TCGA-BP-4994\",\"TCGA-BP-5000\",\"TCGA-BP-5190\",\"TCGA-BP-5191\",\"TCGA-CZ-4863\",\"TCGA-CZ-4865\",\"TCGA-CZ-5462\",\"TCGA-CZ-5468\",\"TCGA-CZ-5988\"],\"set_id\":\"K4_C0002\"},{\"member_ids\":[\"TCGA-B0-5088\",\"TCGA-B0-5702\",\"TCGA-B0-5709\",\"TCGA-B8-5551\",\"TCGA-BP-4167\",\"TCGA-BP-4962\",\"TCGA-BP-4971\",\"TCGA-BP-4992\",\"TCGA-BP-5010\",\"TCGA-BP-5175\",\"TCGA-CJ-4637\",\"TCGA-CJ-4641\",\"TCGA-CJ-4900\",\"TCGA-CJ-4902\",\"TCGA-CJ-4923\",\"TCGA-CJ-6027\",\"TCGA-CJ-6028\",\"TCGA-CJ-6030\",\"TCGA-CZ-5985\",\"TCGA-G6-A5PC\"],\"set_id\":\"K4_C0003\"},{\"member_ids\":[\"TCGA-B8-5159\",\"TCGA-B8-5162\",\"TCGA-B8-5165\",\"TCGA-B8-5549\",\"TCGA-BP-4967\",\"TCGA-BP-4970\",\"TCGA-BP-4977\",\"TCGA-BP-4986\",\"TCGA-BP-5174\",\"TCGA-BP-5192\",\"TCGA-BP-5196\",\"TCGA-BP-5199\",\"TCGA-CZ-5984\"],\"set_id\":\"K4_C0004\"}]",
+        "request_ref": "RQ:d249714046:588b56537106",
+        "focus": "boundary_representation"
+      }
+    },
+    {
+      "trace_version": 2,
+      "node": "verifier",
+      "event": "tool_result",
+      "round": 3,
+      "wave": 1,
+      "request_ref": "RQ:d249714046:886dd66af028",
+      "tool_name": "structural_diagnostics",
+      "scope": "pair",
+      "target_ids": [
+        "K4_C0001",
+        "K4_C0004"
+      ],
+      "result": {
+        "tool_name": "structural_diagnostics",
+        "status": "success",
+        "metrics": {
+          "pair": {
+            "K4_C0001|K4_C0004": {
+              "member_n": 52,
+              "mean_within_affinity": 0.4855688889234983,
+              "mean_between_affinity": 0.17128637268951902,
+              "current_boundary_normalized_cut": 0.5499716059988693,
+              "left_volume": 770.4379521591435,
+              "right_volume": 198.60826980471907,
+              "independent_two_way_spectral_ari": 1.0,
+              "union_eigengap": {
+                "candidate_k": 1,
+                "candidate_eigengap": 0.4920400389737971,
+                "eigengaps": {
+                  "1": 0.4920400389737971,
+                  "2": 0.3338086208591725,
+                  "3": 0.08370242492908253,
+                  "4": 0.028301174574715815
+                }
+              }
+            }
+          },
+          "geometry_basis": "candidate_generation_consensus"
+        },
+        "metric_refs": [
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.member_n",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.mean_within_affinity",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.mean_between_affinity",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.current_boundary_normalized_cut",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.left_volume",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.right_volume",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.independent_two_way_spectral_ari",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.candidate_k",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.candidate_eigengap",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.1",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.2",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.3",
+          "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.4",
+          "tool_results.structural_diagnostics.metrics.geometry_basis"
+        ],
+        "warnings": [],
+        "missing_reason": "",
+        "errors": [],
+        "dimension": "cross_modal_consistency",
+        "aspect": "structural_diagnostics",
+        "scope": "pair",
+        "target_ids": [
+          "K4_C0001",
+          "K4_C0004"
+        ],
+        "partition_signature": "[{\"member_ids\":[\"TCGA-B0-4712\",\"TCGA-B0-5081\",\"TCGA-B0-5085\",\"TCGA-B0-5115\",\"TCGA-B0-5696\",\"TCGA-B0-5703\",\"TCGA-B0-5812\",\"TCGA-B8-4148\",\"TCGA-B8-4622\",\"TCGA-BP-4164\",\"TCGA-BP-4960\",\"TCGA-BP-4965\",\"TCGA-BP-4976\",\"TCGA-BP-4982\",\"TCGA-BP-4988\",\"TCGA-BP-4989\",\"TCGA-BP-4995\",\"TCGA-BP-4999\",\"TCGA-BP-5001\",\"TCGA-BP-5004\",\"TCGA-BP-5006\",\"TCGA-BP-5007\",\"TCGA-BP-5009\",\"TCGA-BP-5180\",\"TCGA-BP-5181\",\"TCGA-BP-5183\",\"TCGA-BP-5184\",\"TCGA-BP-5186\",\"TCGA-BP-5187\",\"TCGA-BP-5189\",\"TCGA-BP-5194\",\"TCGA-BP-5195\",\"TCGA-BP-5200\",\"TCGA-CJ-4903\",\"TCGA-CJ-4904\",\"TCGA-CJ-6033\",\"TCGA-CZ-4859\",\"TCGA-CZ-5451\",\"TCGA-G6-A8L7\"],\"set_id\":\"K4_C0001\"},{\"member_ids\":[\"TCGA-B0-4821\",\"TCGA-B0-5106\",\"TCGA-B0-5117\",\"TCGA-B0-5697\",\"TCGA-B0-5698\",\"TCGA-B0-5706\",\"TCGA-B0-5712\",\"TCGA-B8-4151\",\"TCGA-B8-4153\",\"TCGA-B8-4619\",\"TCGA-B8-5158\",\"TCGA-B8-5164\",\"TCGA-B8-5546\",\"TCGA-B8-5550\",\"TCGA-B8-5553\",\"TCGA-B8-A54D\",\"TCGA-B8-A54E\",\"TCGA-B8-A54F\",\"TCGA-B8-A54G\",\"TCGA-BP-4770\",\"TCGA-BP-4782\",\"TCGA-BP-4972\",\"TCGA-BP-4994\",\"TCGA-BP-5000\",\"TCGA-BP-5190\",\"TCGA-BP-5191\",\"TCGA-CZ-4863\",\"TCGA-CZ-4865\",\"TCGA-CZ-5462\",\"TCGA-CZ-5468\",\"TCGA-CZ-5988\"],\"set_id\":\"K4_C0002\"},{\"member_ids\":[\"TCGA-B0-5088\",\"TCGA-B0-5702\",\"TCGA-B0-5709\",\"TCGA-B8-5551\",\"TCGA-BP-4167\",\"TCGA-BP-4962\",\"TCGA-BP-4971\",\"TCGA-BP-4992\",\"TCGA-BP-5010\",\"TCGA-BP-5175\",\"TCGA-CJ-4637\",\"TCGA-CJ-4641\",\"TCGA-CJ-4900\",\"TCGA-CJ-4902\",\"TCGA-CJ-4923\",\"TCGA-CJ-6027\",\"TCGA-CJ-6028\",\"TCGA-CJ-6030\",\"TCGA-CZ-5985\",\"TCGA-G6-A5PC\"],\"set_id\":\"K4_C0003\"},{\"member_ids\":[\"TCGA-B8-5159\",\"TCGA-B8-5162\",\"TCGA-B8-5165\",\"TCGA-B8-5549\",\"TCGA-BP-4967\",\"TCGA-BP-4970\",\"TCGA-BP-4977\",\"TCGA-BP-4986\",\"TCGA-BP-5174\",\"TCGA-BP-5192\",\"TCGA-BP-5196\",\"TCGA-BP-5199\",\"TCGA-CZ-5984\"],\"set_id\":\"K4_C0004\"}]",
+        "request_ref": "RQ:d249714046:886dd66af028",
+        "focus": "boundary_structure"
+      }
+    }
+  ],
+  "revision": {
+    "trace_version": 2,
+    "node": "reviser",
+    "event": "revision_applied",
+    "round": 8,
+    "operation": "merge",
+    "old_partition": [
+      {
+        "set_id": "K4_C0001",
+        "member_n": 39
+      },
+      {
+        "set_id": "K4_C0002",
+        "member_n": 31
+      },
+      {
+        "set_id": "K4_C0003",
+        "member_n": 20
+      },
+      {
+        "set_id": "K4_C0004",
+        "member_n": 13
+      }
+    ],
+    "new_partition": [
+      {
+        "set_id": "K4_C0001_M_K4_C0004",
+        "member_n": 52
+      },
+      {
+        "set_id": "K4_C0002",
+        "member_n": 31
+      },
+      {
+        "set_id": "K4_C0003",
+        "member_n": 20
+      }
+    ],
+    "revision_result": {
+      "old_partition_signature": "[{\"member_ids\":[\"TCGA-B0-4712\",\"TCGA-B0-5081\",\"TCGA-B0-5085\",\"TCGA-B0-5115\",\"TCGA-B0-5696\",\"TCGA-B0-5703\",\"TCGA-B0-5812\",\"TCGA-B8-4148\",\"TCGA-B8-4622\",\"TCGA-BP-4164\",\"TCGA-BP-4960\",\"TCGA-BP-4965\",\"TCGA-BP-4976\",\"TCGA-BP-4982\",\"TCGA-BP-4988\",\"TCGA-BP-4989\",\"TCGA-BP-4995\",\"TCGA-BP-4999\",\"TCGA-BP-5001\",\"TCGA-BP-5004\",\"TCGA-BP-5006\",\"TCGA-BP-5007\",\"TCGA-BP-5009\",\"TCGA-BP-5180\",\"TCGA-BP-5181\",\"TCGA-BP-5183\",\"TCGA-BP-5184\",\"TCGA-BP-5186\",\"TCGA-BP-5187\",\"TCGA-BP-5189\",\"TCGA-BP-5194\",\"TCGA-BP-5195\",\"TCGA-BP-5200\",\"TCGA-CJ-4903\",\"TCGA-CJ-4904\",\"TCGA-CJ-6033\",\"TCGA-CZ-4859\",\"TCGA-CZ-5451\",\"TCGA-G6-A8L7\"],\"set_id\":\"K4_C0001\"},{\"member_ids\":[\"TCGA-B0-4821\",\"TCGA-B0-5106\",\"TCGA-B0-5117\",\"TCGA-B0-5697\",\"TCGA-B0-5698\",\"TCGA-B0-5706\",\"TCGA-B0-5712\",\"TCGA-B8-4151\",\"TCGA-B8-4153\",\"TCGA-B8-4619\",\"TCGA-B8-5158\",\"TCGA-B8-5164\",\"TCGA-B8-5546\",\"TCGA-B8-5550\",\"TCGA-B8-5553\",\"TCGA-B8-A54D\",\"TCGA-B8-A54E\",\"TCGA-B8-A54F\",\"TCGA-B8-A54G\",\"TCGA-BP-4770\",\"TCGA-BP-4782\",\"TCGA-BP-4972\",\"TCGA-BP-4994\",\"TCGA-BP-5000\",\"TCGA-BP-5190\",\"TCGA-BP-5191\",\"TCGA-CZ-4863\",\"TCGA-CZ-4865\",\"TCGA-CZ-5462\",\"TCGA-CZ-5468\",\"TCGA-CZ-5988\"],\"set_id\":\"K4_C0002\"},{\"member_ids\":[\"TCGA-B0-5088\",\"TCGA-B0-5702\",\"TCGA-B0-5709\",\"TCGA-B8-5551\",\"TCGA-BP-4167\",\"TCGA-BP-4962\",\"TCGA-BP-4971\",\"TCGA-BP-4992\",\"TCGA-BP-5010\",\"TCGA-BP-5175\",\"TCGA-CJ-4637\",\"TCGA-CJ-4641\",\"TCGA-CJ-4900\",\"TCGA-CJ-4902\",\"TCGA-CJ-4923\",\"TCGA-CJ-6027\",\"TCGA-CJ-6028\",\"TCGA-CJ-6030\",\"TCGA-CZ-5985\",\"TCGA-G6-A5PC\"],\"set_id\":\"K4_C0003\"},{\"member_ids\":[\"TCGA-B8-5159\",\"TCGA-B8-5162\",\"TCGA-B8-5165\",\"TCGA-B8-5549\",\"TCGA-BP-4967\",\"TCGA-BP-4970\",\"TCGA-BP-4977\",\"TCGA-BP-4986\",\"TCGA-BP-5174\",\"TCGA-BP-5192\",\"TCGA-BP-5196\",\"TCGA-BP-5199\",\"TCGA-CZ-5984\"],\"set_id\":\"K4_C0004\"}]",
+      "new_partition_signature": "[{\"member_ids\":[\"TCGA-B0-4712\",\"TCGA-B0-5081\",\"TCGA-B0-5085\",\"TCGA-B0-5115\",\"TCGA-B0-5696\",\"TCGA-B0-5703\",\"TCGA-B0-5812\",\"TCGA-B8-4148\",\"TCGA-B8-4622\",\"TCGA-B8-5159\",\"TCGA-B8-5162\",\"TCGA-B8-5165\",\"TCGA-B8-5549\",\"TCGA-BP-4164\",\"TCGA-BP-4960\",\"TCGA-BP-4965\",\"TCGA-BP-4967\",\"TCGA-BP-4970\",\"TCGA-BP-4976\",\"TCGA-BP-4977\",\"TCGA-BP-4982\",\"TCGA-BP-4986\",\"TCGA-BP-4988\",\"TCGA-BP-4989\",\"TCGA-BP-4995\",\"TCGA-BP-4999\",\"TCGA-BP-5001\",\"TCGA-BP-5004\",\"TCGA-BP-5006\",\"TCGA-BP-5007\",\"TCGA-BP-5009\",\"TCGA-BP-5174\",\"TCGA-BP-5180\",\"TCGA-BP-5181\",\"TCGA-BP-5183\",\"TCGA-BP-5184\",\"TCGA-BP-5186\",\"TCGA-BP-5187\",\"TCGA-BP-5189\",\"TCGA-BP-5192\",\"TCGA-BP-5194\",\"TCGA-BP-5195\",\"TCGA-BP-5196\",\"TCGA-BP-5199\",\"TCGA-BP-5200\",\"TCGA-CJ-4903\",\"TCGA-CJ-4904\",\"TCGA-CJ-6033\",\"TCGA-CZ-4859\",\"TCGA-CZ-5451\",\"TCGA-CZ-5984\",\"TCGA-G6-A8L7\"],\"set_id\":\"K4_C0001_M_K4_C0004\"},{\"member_ids\":[\"TCGA-B0-4821\",\"TCGA-B0-5106\",\"TCGA-B0-5117\",\"TCGA-B0-5697\",\"TCGA-B0-5698\",\"TCGA-B0-5706\",\"TCGA-B0-5712\",\"TCGA-B8-4151\",\"TCGA-B8-4153\",\"TCGA-B8-4619\",\"TCGA-B8-5158\",\"TCGA-B8-5164\",\"TCGA-B8-5546\",\"TCGA-B8-5550\",\"TCGA-B8-5553\",\"TCGA-B8-A54D\",\"TCGA-B8-A54E\",\"TCGA-B8-A54F\",\"TCGA-B8-A54G\",\"TCGA-BP-4770\",\"TCGA-BP-4782\",\"TCGA-BP-4972\",\"TCGA-BP-4994\",\"TCGA-BP-5000\",\"TCGA-BP-5190\",\"TCGA-BP-5191\",\"TCGA-CZ-4863\",\"TCGA-CZ-4865\",\"TCGA-CZ-5462\",\"TCGA-CZ-5468\",\"TCGA-CZ-5988\"],\"set_id\":\"K4_C0002\"},{\"member_ids\":[\"TCGA-B0-5088\",\"TCGA-B0-5702\",\"TCGA-B0-5709\",\"TCGA-B8-5551\",\"TCGA-BP-4167\",\"TCGA-BP-4962\",\"TCGA-BP-4971\",\"TCGA-BP-4992\",\"TCGA-BP-5010\",\"TCGA-BP-5175\",\"TCGA-CJ-4637\",\"TCGA-CJ-4641\",\"TCGA-CJ-4900\",\"TCGA-CJ-4902\",\"TCGA-CJ-4923\",\"TCGA-CJ-6027\",\"TCGA-CJ-6028\",\"TCGA-CJ-6030\",\"TCGA-CZ-5985\",\"TCGA-G6-A5PC\"],\"set_id\":\"K4_C0003\"}]",
+      "operation": "merge",
+      "target_ids": [
+        "K4_C0001",
+        "K4_C0004"
+      ],
+      "new_set_ids": [
+        "K4_C0001_M_K4_C0004"
+      ],
+      "metric_refs": [
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.current_boundary_normalized_cut",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.independent_two_way_spectral_ari",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.left_volume",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.mean_between_affinity",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.mean_within_affinity",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.member_n",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.right_volume",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.candidate_eigengap",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.candidate_k",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.1",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.2",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.3",
+        "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.4"
+      ]
+    }
+  },
+  "metric_refs": [
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.current_boundary_normalized_cut",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.independent_two_way_spectral_ari",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.left_volume",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.mean_between_affinity",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.mean_within_affinity",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.member_n",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.right_volume",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.candidate_eigengap",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.candidate_k",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.1",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.2",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.3",
+    "tool_results.structural_diagnostics.metrics.pair.K4_C0001|K4_C0004.union_eigengap.eigengaps.4"
+  ],
+  "metrics": {
+    "old": {
+      "n": 103,
+      "k": 4,
+      "coverage": 1.0,
+      "consensus_intra": 0.5230923424106413,
+      "consensus_inter": 0.1619045067313952,
+      "consensus_gap": 0.36118783567924606,
+      "ct_silhouette": -0.032431856570363196,
+      "ct_negative_ratio": 0.6796116504854369,
+      "wsi_silhouette": -0.02468618577485024,
+      "wsi_negative_ratio": 0.5631067961165048,
+      "rna_silhouette": 0.0009123956465678466,
+      "rna_negative_ratio": 0.47572815533980584,
+      "wxs_silhouette": 0.10498777975515815,
+      "wxs_negative_ratio": 0.34951456310679613,
+      "mean_silhouette": 0.01219553326412814,
+      "negative_silhouette_ratio": 0.5169902912621359
+    },
+    "new": {
+      "n": 103,
+      "k": 3,
+      "coverage": 1.0,
+      "consensus_intra": 0.4330541664143723,
+      "consensus_inter": 0.16045077627883753,
+      "consensus_gap": 0.27260339013553475,
+      "ct_silhouette": 0.009039964874654447,
+      "ct_negative_ratio": 0.47572815533980584,
+      "wsi_silhouette": 0.025194441382157408,
+      "wsi_negative_ratio": 0.4563106796116505,
+      "rna_silhouette": 0.017201643124798403,
+      "rna_negative_ratio": 0.4077669902912621,
+      "wxs_silhouette": 0.08996200944384312,
+      "wxs_negative_ratio": 0.27184466019417475,
+      "mean_silhouette": 0.03534951470636335,
+      "negative_silhouette_ratio": 0.40291262135922334
+    }
+  }
+}
