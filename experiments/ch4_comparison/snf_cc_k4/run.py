@@ -1,4 +1,4 @@
-"""Characterize the frozen 103-patient SNF–CC K=4 partition."""
+"""Characterize the frozen 103-patient SNF–CC partition."""
 import argparse
 import json
 import subprocess
@@ -26,28 +26,45 @@ STATS = HERE / "outputs"
 REPORT_ROOT = Path("/data/qijun/data/TCGA/KIRC/PathReport")
 
 
-def load_partition():
-    ctx = load_analysis_context(OUTPUT, ARCHIVE)
-    canonical = json.loads((CC / "consensus_hierarchical_K4.json").read_text())
-    groups = {frozenset(members) for members in ctx["subtypes"].values()}
-    assert groups == {frozenset(r["member_ids"]) for r in canonical["candidate_sets"]}
-    assert ctx["subtype_selection"]["selected_k"] == canonical["initial_k"] == 4
-    assert list(map(len, ctx["subtypes"].values())) == [39, 31, 20, 13]
-    assert not ctx["noncore_patient_ids"]
+def load_partition(k=4):
+    path = CC / f"consensus_hierarchical_K{k}.json"
+    canonical = json.loads(path.read_text())
+    order = CAND / "affinity_patient_order.json"
+    ids = json.loads(order.read_text())
+    groups = {r["set_id"]: r["member_ids"] for r in canonical["candidate_sets"]}
+    members = [case for group in groups.values() for case in group]
+    assert len(ids) == len(set(ids)) == len(members) == len(set(members)) == 103
+    assert set(ids) == set(members) == set(canonical["labels"])
+    assert canonical["initial_k"] == k == len(groups)
+    numbers = [{canonical["labels"][case] for case in group} for group in groups.values()]
+    assert all(len(n) == 1 for n in numbers) and len(set.union(*numbers)) == k
+    if k == 4:
+        ctx = load_analysis_context(OUTPUT, ARCHIVE)
+        assert {frozenset(g) for g in groups.values()} == {frozenset(g) for g in ctx["subtypes"].values()}
+        assert ctx["subtype_selection"]["selected_k"] == 4 and not ctx["noncore_patient_ids"]
+    else:
+        ctx = dict(
+            subtypes=groups, subtype_order=list(groups), core_patient_ids=members,
+            candidate_patient_ids=ids, noncore_patient_ids=[], patient_states=formal.load_states(OUTPUT),
+            source_paths={"order":order},
+        )
+    ctx["k"] = k
+    ctx["source_paths"]["consensus_partition"] = path
+    ctx["consensus_path"] = CC / f"consensus_matrix_K{k}.npy"
     return ctx
 
 
-def structure_tables(ctx):
+def structure_tables(ctx, out):
     ids = ctx["candidate_patient_ids"]
     positions = {p: i for i, p in enumerate(ids)}
     labels = pd.Series({p: sid for sid, members in ctx["subtypes"].items() for p in members})
-    consensus = np.load(CC / "consensus_matrix_K4.npy")
+    consensus = np.load(ctx["consensus_path"])
     native = {m: np.load(CAND / f"{m}_distance.npy") for m in formal.MODALITIES}
     values, per_case = structure(labels, positions, consensus, native)
-    formal.json_dump(STATS / "structure_summary.json", values)
-    pd.DataFrame(group_consensus(labels, positions, consensus)).to_csv(STATS / "consensus_group_pairs.csv", index=False)
-    per_case.join(labels.rename("subtype_id")).rename_axis("case_id").to_csv(STATS / "native_silhouette.csv")
-    labels.rename("subtype_id").reindex(ids).rename_axis("case_id").to_csv(STATS / "membership.csv")
+    formal.json_dump(out / "structure_summary.json", values)
+    pd.DataFrame(group_consensus(labels, positions, consensus)).to_csv(out / "consensus_group_pairs.csv", index=False)
+    per_case.join(labels.rename("subtype_id")).rename_axis("case_id").to_csv(out / "native_silhouette.csv")
+    labels.rename("subtype_id").reindex(ids).rename_axis("case_id").to_csv(out / "membership.csv")
     coords, diagnostics = [], []
     center = np.eye(len(ids)) - np.ones((len(ids), len(ids)))/len(ids)
     for modality, distance in native.items():
@@ -69,13 +86,13 @@ def structure_tables(ctx):
         diagnostics.append(dict(modality=modality, n=len(ids), lingoes_constant=correction,
                                 raw_negative_eigenvalue_count=len(negative),
                                 axis1_corrected_inertia_fraction=ratio[0], axis2_corrected_inertia_fraction=ratio[1]))
-    pd.concat(coords).to_csv(STATS / "pcoa_coordinates.csv",index=False)
-    pd.DataFrame(diagnostics).to_csv(STATS / "pcoa_geometry_diagnostics.csv",index=False)
+    pd.concat(coords).to_csv(out / "pcoa_coordinates.csv",index=False)
+    pd.DataFrame(diagnostics).to_csv(out / "pcoa_geometry_diagnostics.csv",index=False)
 
 
-def provenance(ctx):
+def provenance(ctx, out):
     paths = [
-        *ctx["source_paths"].values(), CC / "consensus_hierarchical_K4.json", CC / "consensus_matrix_K4.npy",
+        *ctx["source_paths"].values(), ctx["consensus_path"],
         *(CAND / f"{m}_distance.npy" for m in formal.MODALITIES),
         OUTPUT / "rna/case_raw_counts.csv", OUTPUT / "rna/case_pathway_features.csv",
         OUTPUT / "wxs/wxs_discovery_features.csv", OUTPUT / "wxs/wxs_interpretation_features.csv",
@@ -85,42 +102,42 @@ def provenance(ctx):
         ROOT / "data/tcga_kirc_data.json", REPORT_ROOT / "gdc_manifest.txt", REPORT_ROOT / "gdc_sample_sheet.tsv",
         ROOT / "result_figs/phenotype_til_maps/patient_metrics_all_thresholds.csv",
         ROOT / "result_figs/phenotype_til_maps/sources/idc_v23_kirc_til_index.csv",
-        STATS / "til_additional_audit.csv", STATS / "til_additional_metrics.csv",
+        out / "til_additional_audit.csv", out / "til_additional_metrics.csv",
     ]
-    formal.json_dump(STATS / "source_manifest.json", dict(
+    formal.json_dump(out / "source_manifest.json", dict(
         source_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
         patient_count=103, subtype_sizes={k:len(v) for k,v in ctx["subtypes"].items()},
-        k=4, canonical_membership_confirmed=True, seed=formal.BASE_SEED, permutations=9999,
+        k=ctx["k"], canonical_membership_confirmed=True, seed=formal.BASE_SEED, permutations=9999,
         bootstrap_iterations=2000, inputs={str(p):formal.sha256(p) for p in paths},
-        outputs={p.name:formal.sha256(p) for p in sorted(STATS.glob("*")) if p.name!="source_manifest.json"}))
+        outputs={p.name:formal.sha256(p) for p in sorted(out.glob("*")) if p.name!="source_manifest.json"}))
 
 
-def main():
+def main(k=4, out=STATS):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("rna", "ct", "other", "supplement", "all"), default="all", nargs="?")
     stage = parser.parse_args().stage
     assert Path.cwd() == ROOT, "Run from the repository root"
-    STATS.mkdir(parents=True, exist_ok=True)
-    ctx = load_partition()
+    out.mkdir(parents=True, exist_ok=True)
+    ctx = load_partition(k)
     if stage in {"rna", "all"}:
-        formal.rna_analysis(ctx, OUTPUT, CONFIG, STATS, 10, 2000)
+        formal.rna_analysis(ctx, OUTPUT, CONFIG, out, 10, 2000)
     if stage in {"ct", "all"}:
-        formal.ct_analysis(ctx, OUTPUT, CONFIG, STATS, 2000)
+        formal.ct_analysis(ctx, OUTPUT, CONFIG, out, 2000)
     if stage in {"other", "all"}:
         np.random.seed(formal.BASE_SEED)
         cfg = yaml.safe_load((CONFIG / "subtype_review.yaml").read_text())
-        structure_tables(ctx)
-        formal.representation_analysis(ctx, OUTPUT, STATS, cfg)
-        formal.wsi_analysis(ctx, OUTPUT, STATS, 2000)
-        formal.wxs_analysis(ctx, OUTPUT, CONFIG, STATS, 9999)
-        formal.known_and_confounders(ctx, OUTPUT, CONFIG, STATS)
-        formal.clinical_analysis(ctx, ROOT / "data/tcga_kirc_data.json", STATS, 9999)
+        structure_tables(ctx, out)
+        formal.representation_analysis(ctx, OUTPUT, out, cfg)
+        formal.wsi_analysis(ctx, OUTPUT, out, 2000)
+        formal.wxs_analysis(ctx, OUTPUT, CONFIG, out, 9999)
+        formal.known_and_confounders(ctx, OUTPUT, CONFIG, out)
+        formal.clinical_analysis(ctx, ROOT / "data/tcga_kirc_data.json", out, 9999)
         formal.pathreport_mapping(ctx, REPORT_ROOT, REPORT_ROOT / "gdc_manifest.txt",
-                                  REPORT_ROOT / "gdc_sample_sheet.tsv", STATS)
+                                  REPORT_ROOT / "gdc_sample_sheet.tsv", out)
     if stage in {"supplement", "all"}:
-        from supplement import supplement
-        supplement(ctx)
-        provenance(ctx)
+        from snf_cc_k4.supplement import supplement
+        supplement(ctx, out)
+        provenance(ctx, out)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import adjusted_mutual_info_score, adjusted_rand_score
 
-from run import ROOT, OUTPUT, STATS, CC, formal
+from snf_cc_k4.run import ROOT, OUTPUT, formal
 from metrics import feature_tests
 from agents.subtype_review.tools import cramers_v
 
@@ -19,13 +19,13 @@ from analyze_til import comparisons as til_comparisons
 import analyze_til
 
 
-def case_profiles(ctx, labels):
+def case_profiles(ctx, labels, out):
     prior = pd.read_csv(TIL / "patient_metrics_all_thresholds.csv").drop(columns="subtype")
-    additional = pd.read_csv(STATS / "til_additional_metrics.csv")
+    additional = pd.read_csv(out / "til_additional_metrics.csv")
     patient = pd.concat([prior.assign(source="frozen_79"), additional.assign(source="IDC_exact_slide_extension")])
     patient = patient.merge(labels.rename_axis("patient_id").reset_index(), on="patient_id", validate="many_to_one")
     assert not patient.duplicated(["patient_id", "clean_fraction_threshold"]).any()
-    patient.to_csv(STATS / "til_patient_metrics_all_thresholds.csv", index=False)
+    patient.to_csv(out / "til_patient_metrics_all_thresholds.csv", index=False)
     analyze_til.GROUPS = ctx["subtype_order"]
     test_frames = []
     pair_frames = []
@@ -34,24 +34,24 @@ def case_profiles(ctx, labels):
         g["epsilon_squared"] = ((g.H-len(ctx["subtypes"])+1)/(g.patient_n-len(ctx["subtypes"]))).clip(lower=0)
         test_frames.append(g.assign(clean_fraction_threshold=cut))
         pair_frames.append(p.assign(clean_fraction_threshold=cut))
-    pd.concat(test_frames).to_csv(STATS / "til_omnibus.csv", index=False)
-    pd.concat(pair_frames).to_csv(STATS / "til_pairwise.csv", index=False)
+    pd.concat(test_frames).to_csv(out / "til_omnibus.csv", index=False)
+    pd.concat(pair_frames).to_csv(out / "til_pairwise.csv", index=False)
     primary = patient[patient.clean_fraction_threshold.eq(.5)]
-    primary.to_csv(STATS / "til_patient_metrics.csv", index=False)
+    primary.to_csv(out / "til_patient_metrics.csv", index=False)
     profiles = primary.melt(id_vars="subtype_id", value_vars=analyze_til.METRICS, var_name="metric")
     profiles.groupby(["subtype_id","metric"]).value.agg(
         n="count", median="median", q1=lambda x: x.quantile(.25), q3=lambda x: x.quantile(.75)
-    ).to_csv(STATS / "til_subtype_profiles.csv")
-    audit = pd.read_csv(STATS / "til_additional_audit.csv").set_index("patient_id")
+    ).to_csv(out / "til_subtype_profiles.csv")
+    audit = pd.read_csv(out / "til_additional_audit.csv").set_index("patient_id")
     coverage = labels.rename("subtype_id").to_frame().join(audit.status)
     coverage["status"] = coverage.status.fillna("frozen_79_valid")
     assert coverage.status.isin(["valid", "frozen_79_valid"]).sum() == len(primary)
-    coverage.rename_axis("patient_id").to_csv(STATS / "til_coverage.csv")
+    coverage.rename_axis("patient_id").to_csv(out / "til_coverage.csv")
     return primary.set_index("patient_id")
 
 
-def surgical_reports(labels):
-    files = pd.read_csv(STATS / "final_subtype_pathreport_paths.csv")
+def surgical_reports(labels, out):
+    files = pd.read_csv(out / "final_subtype_pathreport_paths.csv")
     text = pd.read_csv(ROOT / "data/TCGA_Reports.csv")
     files["key"] = files.file_name.str.lower().str.replace(r"\.pdf$", "", regex=True)
     text["key"] = text.patient_filename.str.lower().str.replace(r"\.pdf$", "", regex=True)
@@ -125,59 +125,66 @@ def surgical_reports(labels):
             row[name] = unique.pop() if len(unique)==1 else "conflicting" if unique else "undocumented"
         patient_rows.append(row)
     frame = pd.DataFrame(patient_rows).set_index("case_id")
-    frame.to_csv(STATS / "surgical_report_patient_fields.csv")
+    frame.to_csv(out / "surgical_report_patient_fields.csv")
     pd.DataFrame(evidence,columns=["case_id","subtype_id","feature","value","excerpt","source_method"]).to_csv(
-        STATS / "surgical_report_evidence.csv", index=False)
+        out / "surgical_report_evidence.csv", index=False)
     desc = frame.groupby("subtype_id").agg(n=("report_text_available","size"),report_text_n=("report_text_available","sum"),
                                            tumor_size_n=("tumor_size_cm","count"),tumor_size_cm_median=("tumor_size_cm","median"))
     for feature in search:
         for state in ["present","absent","conflicting","undocumented"]:
             desc[f"{feature}_{state}_n"] = frame[feature].eq(state).groupby(frame.subtype_id).sum()
-    desc.to_csv(STATS / "surgical_report_subtype_summary.csv")
+    desc.to_csv(out / "surgical_report_subtype_summary.csv")
     return frame
 
 
-def compare_tables(ctx, labels, til, report):
+def compare_tables(ctx, labels, til, report, out):
+    method_name = f'K{ctx["k"]}'
+    prefix = method_name.lower()
     official = formal.load_final_subtype_context(OUTPUT)
     agent = pd.Series({p: s for s, ids in official["subtypes"].items() for p in ids}, name="subtype_id")
     common = labels.index.intersection(agent.index)
     matrix = pd.crosstab(labels.loc[common], agent.loc[common])
-    matrix.to_csv(STATS / "k4_vs_agent_overlap.csv")
-    formal.json_dump(STATS / "k4_vs_agent_agreement.json", {
+    matrix.to_csv(out / f"{prefix}_vs_agent_overlap.csv")
+    formal.json_dump(out / f"{prefix}_vs_agent_agreement.json", {
         "n":len(common), "ari":adjusted_rand_score(labels.loc[common],agent.loc[common]),
         "ami":adjusted_mutual_info_score(labels.loc[common],agent.loc[common]),
         "cramers_v":cramers_v(matrix.to_numpy())})
-    ct = pd.read_csv(STATS / "ct_patient_features.csv").set_index("case_id")
+    ct = pd.read_csv(out / "ct_patient_features.csv").set_index("case_id")
     official_ct = pd.read_csv(FORMAL / "ct_patient_features.csv").set_index("case_id")
     pd.testing.assert_frame_equal(ct.sort_index(), official_ct.reindex_like(ct).sort_index(), rtol=1e-12, atol=1e-12)
     ct_shape = pd.read_csv(ROOT / "result_figs/phenotype_image_analysis/ct_anatomical/outputs/ct_anatomical_patient_features.csv").set_index("patient_id")
     ct_shape = ct_shape[["volume_ml","diameter_mm","sphericity","solidity"]]
-    hallmark = pd.read_csv(STATS / "rna_hallmark_ssgsea_scores.csv").set_index("case_id").filter(regex=r"^HALLMARK_")
-    onco = pd.read_csv(STATS / "wxs_oncoplot_matrix.csv").set_index("case_id").drop(columns="subtype_id")
+    hallmark = pd.read_csv(out / "rna_hallmark_ssgsea_scores.csv").set_index("case_id").filter(regex=r"^HALLMARK_")
+    onco = pd.read_csv(out / "wxs_oncoplot_matrix.csv").set_index("case_id").drop(columns="subtype_id")
     matrices = {
         "radiomics": (ct,"continuous"), "ct_shape": (ct_shape,"continuous"),
         "til": (til[analyze_til.METRICS],"continuous"), "driver": (onco,"categorical"),
         "hallmark": (hallmark,"continuous"),
     }
-    effects, profiles = feature_tests({"K4":labels.loc[common],"Agent":agent.loc[common]},matrices,9999,formal.BASE_SEED)
-    effects.to_csv(STATS / "common_79_effects.csv", index=False)
-    profiles.to_csv(STATS / "common_79_profiles.csv", index=False)
+    effects, profiles = feature_tests({method_name:labels.loc[common],"Agent":agent.loc[common]},matrices,9999,formal.BASE_SEED)
+    effects.to_csv(out / "common_79_effects.csv", index=False)
+    profiles.to_csv(out / "common_79_profiles.csv", index=False)
+    split_tables = {name: [] for name in ("effects", "profiles", "vhl_tests", "vhl_profiles")}
+    parent_column = f"{prefix}_subtype"
     for parent, row in matrix.iterrows():
         if row.gt(0).sum() < 2:
             continue
         subset = agent.loc[labels.loc[common].eq(parent)]
         effect, detail = feature_tests({"Agent":subset},matrices,9999,formal.BASE_SEED,min_group_n=5)
-        effect.assign(k4_subtype=parent).to_csv(STATS / "agent_split_within_k4_effects.csv", index=False)
-        detail.assign(k4_subtype=parent).to_csv(STATS / "agent_split_within_k4_profiles.csv", index=False)
+        split_tables["effects"].append(effect.assign(**{parent_column:parent}))
+        split_tables["profiles"].append(detail.assign(**{parent_column:parent}))
         conditional = onco.loc[subset.index].query("VHL == 1")[["PBRM1","BAP1"]]
         stat, subgroup = feature_tests({"Agent":subset},
                                        {"driver":(conditional,"categorical")},9999,formal.BASE_SEED,min_group_n=5)
-        stat.assign(k4_subtype=parent).to_csv(STATS / "agent_split_within_k4_vhl_tests.csv",index=False)
-        subgroup.assign(k4_subtype=parent).to_csv(STATS / "agent_split_within_k4_vhl_profiles.csv",index=False)
+        split_tables["vhl_tests"].append(stat.assign(**{parent_column:parent}))
+        split_tables["vhl_profiles"].append(subgroup.assign(**{parent_column:parent}))
+    for name, frames in split_tables.items():
+        if frames:
+            pd.concat(frames, ignore_index=True).to_csv(out / f"agent_split_within_{prefix}_{name}.csv", index=False)
     discovery = pd.read_csv(OUTPUT / "wxs/wxs_discovery_features.csv").set_index("case_id")
     from tools.post_discovery_characterization import binary_permutation_omnibus
     official_comparable = []
-    for method, y in [("K4",labels.loc[common]),("Agent",agent.loc[common])]:
+    for method, y in [(method_name,labels.loc[common]),("Agent",agent.loc[common])]:
         groups = y.groupby(y).groups
         for name, table in [("radiomics",ct),("hallmark",hallmark)]:
             observed,_,_ = formal.continuous_tests(table.loc[common].to_dict("index"),list(table),groups,list(common),0,name)
@@ -185,8 +192,8 @@ def compare_tables(ctx, labels, til, report):
         driver = binary_permutation_omnibus(discovery.loc[common].astype(int).to_dict("index"),list(discovery),groups,
                                             permutations=9999,seed=formal.BASE_SEED)
         official_comparable.append(pd.DataFrame(driver).assign(method=method,family="wxs_discovery"))
-    pd.concat(official_comparable, ignore_index=True).to_csv(STATS / "common_79_formal_omnibus.csv", index=False)
-    stage = pd.read_csv(STATS / "clinical_patient_table.csv").set_index("case_id")
+    pd.concat(official_comparable, ignore_index=True).to_csv(out / "common_79_formal_omnibus.csv", index=False)
+    stage = pd.read_csv(out / "clinical_patient_table.csv").set_index("case_id")
     matrices.update({
         "report_size": (report[["tumor_size_cm"]],"continuous"),
         "report_findings": (report.drop(columns=["subtype_id","report","report_text_available","tumor_size_cm","tumor_size_source"])
@@ -194,37 +201,37 @@ def compare_tables(ctx, labels, til, report):
         "clinical": (stage.drop(columns="subtype_id").replace({"unknown":np.nan}),
                      {c:"continuous" if c=="age_at_diagnosis_years" else "categorical" for c in stage.columns.drop("subtype_id")}),
     })
-    effects, profiles = feature_tests({"K4":labels},matrices,9999,formal.BASE_SEED)
-    effects.to_csv(STATS / "k4_full_effects.csv", index=False)
-    profiles.to_csv(STATS / "k4_full_profiles.csv", index=False)
+    effects, profiles = feature_tests({method_name:labels},matrices,9999,formal.BASE_SEED)
+    effects.to_csv(out / f"{prefix}_full_effects.csv", index=False)
+    profiles.to_csv(out / f"{prefix}_full_profiles.csv", index=False)
     combos = onco[["VHL","PBRM1","BAP1"]].astype(int).join(labels.rename("subtype_id"))
     combos["pattern"] = combos.apply(lambda r: "+".join(g for g in ["VHL","PBRM1","BAP1"] if r[g]) or "none_detected",axis=1)
-    combos.to_csv(STATS / "driver_combination_patient.csv")
+    combos.to_csv(out / "driver_combination_patient.csv")
     rows = []
-    for name, y in [("K4_all",labels),("K4_shared",labels.loc[common]),("Agent_shared",agent.loc[common])]:
+    for name, y in [(f"{method_name}_all",labels),(f"{method_name}_shared",labels.loc[common]),("Agent_shared",agent.loc[common])]:
         for group, frame in combos.loc[y.index].groupby(y):
             vhl = frame[frame.VHL.eq(1)]
             for pattern, n in frame.pattern.value_counts().items():
                 rows.append(dict(method=name,subtype_id=group,pattern=pattern,n=n,total=len(frame),
                                  vhl_mutated_n=len(vhl),pbrm1_given_vhl_n=int(vhl.PBRM1.sum()),
                                  bap1_given_vhl_n=int(vhl.BAP1.sum())))
-    pd.DataFrame(rows).to_csv(STATS / "driver_combination_summary.csv", index=False)
+    pd.DataFrame(rows).to_csv(out / "driver_combination_summary.csv", index=False)
     panel_patterns = onco.apply(lambda r: "+".join(r.index[r.eq(1)]) or "none_detected",axis=1)
     pd.DataFrame({"subtype_id":labels,"pattern":panel_patterns}).value_counts().rename("n").reset_index().to_csv(
-        STATS / "driver_panel_combination_counts.csv", index=False)
-    combo_effects, _ = feature_tests({"K4":labels.loc[common],"Agent":agent.loc[common]},
+        out / "driver_panel_combination_counts.csv", index=False)
+    combo_effects, _ = feature_tests({method_name:labels.loc[common],"Agent":agent.loc[common]},
                                       {"driver_pattern": (combos[["pattern"]],"categorical"),
                                        "drivers_conditional_on_VHL": (combos.loc[combos.VHL.eq(1),["PBRM1","BAP1"]],"categorical")},
                                       9999,formal.BASE_SEED)
-    full_effects, _ = feature_tests({"K4_full":labels},
+    full_effects, _ = feature_tests({f"{method_name}_full":labels},
                                     {"driver_pattern": (combos[["pattern"]],"categorical"),
                                      "drivers_conditional_on_VHL": (combos.loc[combos.VHL.eq(1),["PBRM1","BAP1"]],"categorical")},
                                     9999,formal.BASE_SEED)
-    pd.concat([combo_effects,full_effects]).to_csv(STATS / "driver_combination_tests.csv", index=False)
+    pd.concat([combo_effects,full_effects]).to_csv(out / "driver_combination_tests.csv", index=False)
     return {k:matrices[k] for k in ["radiomics","ct_shape","til","driver","hallmark"]}
 
 
-def taxonomy_refinement(labels, matrices):
+def taxonomy_refinement(labels, matrices, out, method_name):
     import yaml
     cfg = yaml.safe_load((ROOT / "configs/subtype_review.yaml").read_text())["known_label_echo"]
     association, counts, within, profiles = [], [], [], []
@@ -242,20 +249,20 @@ def taxonomy_refinement(labels, matrices):
             levels = z.value_counts()
             eligible = z[z.isin(levels[levels.ge(5)].index)]
             cond = dict(reference=reference,reference_group=name,total_reference_n=len(z),used_groups=";".join(eligible.unique()))
-            stats, _ = feature_tests({"K4":eligible},matrices,9999,formal.BASE_SEED,min_group_n=5)
-            _, desc = feature_tests({"K4":z},matrices,9999,formal.BASE_SEED,min_group_n=len(z)+1)
+            stats, _ = feature_tests({method_name:eligible},matrices,9999,formal.BASE_SEED,min_group_n=5)
+            _, desc = feature_tests({method_name:z},matrices,9999,formal.BASE_SEED,min_group_n=len(z)+1)
             within.append(stats.assign(**cond))
             profiles.append(desc.assign(**cond))
-    pd.DataFrame(association).to_csv(STATS / "known_label_agreement.csv",index=False)
-    pd.DataFrame(counts).to_csv(STATS / "known_label_contingency.csv",index=False)
-    pd.concat(within).to_csv(STATS / "within_known_labels_effects.csv",index=False)
-    pd.concat(profiles).to_csv(STATS / "within_known_labels_profiles.csv",index=False)
+    pd.DataFrame(association).to_csv(out / "known_label_agreement.csv",index=False)
+    pd.DataFrame(counts).to_csv(out / "known_label_contingency.csv",index=False)
+    pd.concat(within).to_csv(out / "within_known_labels_effects.csv",index=False)
+    pd.concat(profiles).to_csv(out / "within_known_labels_profiles.csv",index=False)
 
 
-def representatives(ctx, til):
+def representatives(ctx, til, out):
     ids = ctx["candidate_patient_ids"]
     position = {p:i for i,p in enumerate(ids)}
-    consensus = np.load(CC/"consensus_matrix_K4.npy")
+    consensus = np.load(ctx["consensus_path"])
     rows = []
     for group, members in ctx["subtypes"].items():
         indexes = [position[p] for p in members]
@@ -271,13 +278,13 @@ def representatives(ctx, til):
                              til_positive_fraction=til.at[case,"til_positive_fraction"],moran_i=til.at[case,"moran_i"],
                              evidence_scope="exact-slide computational TIL; local histology unconfirmed"))
             break
-    pd.DataFrame(rows).to_csv(STATS / "representative_wsi_sources.csv",index=False)
+    pd.DataFrame(rows).to_csv(out / "representative_wsi_sources.csv",index=False)
 
 
-def supplement(ctx):
+def supplement(ctx, out):
     labels = pd.Series({case:sid for sid,members in ctx["subtypes"].items() for case in members},name="subtype_id")
-    til = case_profiles(ctx,labels)
-    report = surgical_reports(labels)
-    matrices = compare_tables(ctx,labels,til,report)
-    taxonomy_refinement(labels,matrices)
-    representatives(ctx,til)
+    til = case_profiles(ctx,labels,out)
+    report = surgical_reports(labels,out)
+    matrices = compare_tables(ctx,labels,til,report,out)
+    taxonomy_refinement(labels,matrices,out,f'K{ctx["k"]}')
+    representatives(ctx,til,out)
